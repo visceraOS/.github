@@ -59,7 +59,7 @@
 - **autopsy** is the file manager. It measures the whole disk, finds duplicates, opens drives and servers, and lets other programs choose files.
 - **optics** shows, turns and crops pictures, and keeps in memory only what the window shows.
 - **scrape** cuts pictures out of the screen, records it, picks colours, and reads text and QR codes.
-- **tokenbleed** reads the logs of Claude Code and Codex on your machine and says what they cost. It sends nothing.
+- **tokenbleed** reads the logs of Claude Code and Codex on your machine and says what they cost. It sends nothing, unless you turn on Limits, which asks Claude or Codex how much of your plan is left.
 - **endlessvein** draws walls of characters that go on for ever. gridvein shows them as tiles for now, not yet moving.
 - **suture** is the toolkit for our web sites: pages written in Blood, built into finished files.
 - **slopai**, small language models that run at home, is planned.
