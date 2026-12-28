@@ -31,7 +31,7 @@ PARTS = (("dermis", "draws our windows", "the skin", "works"),
          ("ichor", "shell: bar, dock, launcher", "the fluid", "works"),
          ("bloodwire", "how the two talk", "the nerves", "works"),
          ("gridvein", "compositor, endless canvas", "the vessels", "works"),
-         ("clotgate", "lock screen", "the clot", "planned"),
+         ("clotgate", "lock screen", "the clot", "works"),
          ("siphon", "system tool", "the pump", "planned"),
          ("linux-overdose", "two tuned kernels", "the drive", "planned"),
          ("Void Linux", "glibc, runit, xbps", "the bones", "base"))
@@ -203,7 +203,7 @@ def canvas():
 
 
 def vitals():
-    """From README.md on the branch `blood` of xcyOS/oxcy, 2026-12-28."""
+    """From the READMEs of gridvein and ichor, 2026-12-28."""
     h = 486
     s = panel("vital signs", "Rust, then Blood", "one virtual machine, no GPU", h, "Memory of the compositor with 0, 10, 25 and 50 terminals: 92, 105, 117 and 139 MB in Rust, "
               "8, 14, 23 and 27 MB in Blood. At rest neither compositor wakes up.", 45)
@@ -221,7 +221,7 @@ def vitals():
     end = s.text(224, 400, "xcywm, in Rust", 15, MUTE)
     s.rect(end + 24, 390, 10, 10, RED)
     s.text(end + 42, 400, "gridvein, in Blood", 15, TEXT)
-    s.text(48, h - 46, "xcywm draws with a GPU, which this machine imitates on the CPU: a real computer will narrow the gap", 15, MUTE)
+    s.text(48, h - 46, "drawn by the CPU, before gridvein had Vulkan. xcywm's GPU is imitated here: a real computer will narrow the gap", 15, MUTE)
     # at rest: a flat line, and that is the good news
     bx, by, bw = 752, 92, 320
     s.defs.append(f'<pattern id="ecg" x="{bx}" y="{by}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="{RED}" stroke-opacity=".11"/></pattern>')
@@ -267,6 +267,31 @@ def defib():
     return s
 
 
+# name, what it is, what it does best, its drawing on a square of 100
+APPS = (("autopsy", "files and disks", "25 graphs of what fills a disk", "M50 12A38 38 0 1 1 12 50H30A20 20 0 1 0 50 30zM42 6A38 38 0 0 0 6 42H24A20 20 0 0 1 42 24z"),
+        ("optics", "pictures", "24 megapixels in 14.7 MB", "M6 50Q50 4 94 50Q50 96 6 50zM50 32a18 18 0 1 0 .1 0zM50 44a6 6 0 1 0 .1 0z"),
+        ("scrape", "screenshots, films, text", "there 0.11 s after the key", "M10 32V10H32M68 10H90V32M90 68V90H68M32 90H10V68M28 40H72M28 52H60M28 64H68"),
+        ("tokenbleed", "a meter for coding agents", "1.2 GB of logs in 2.6 s", "M28 8H72V46Q72 60 50 62Q28 60 28 46zM28 30H72M50 62V76M50 80q-7 9 0 12q7 -3 0 -12z"),
+        ("endlessvein", "walls made of characters", "13 patterns, 0.9 ms a frame", "M6 30Q20 10 34 30T62 30T94 30M6 52Q20 32 34 52T62 52T94 52M6 74Q20 54 34 74T62 74T94 74"),
+        ("suture", "web sites", "a blog in 79 KB, it was 280", "M6 50Q50 14 94 50Q50 86 6 50zM26 28L32 72M42 22L48 78M58 22L64 78M74 28L78 70"))
+
+
+def apps():
+    w, hh, gap = 330, 136, 17
+    s = panel("apps", len(APPS), "all in Blood", 412, "Our programs: " + "; ".join(f"{n}, {a}, {b}" for n, a, b, _ in APPS) + ".", 67)
+    for i, (n, a, b, d) in enumerate(APPS):
+        x, y = 48 + i % 3 * (w + gap), 88 + i // 3 * (hh + 14)
+        s.rect(x, y, w, hh, "#0d0e13", RED, 'stroke-opacity=".5"')
+        s.rect(x, y, 3, hh, RED)
+        ticks(s, x + 6, y + 4, w - 10, hh - 8)
+        s.add(f'<g class="beat" style="animation-delay:-{i * .4:.1f}s" transform="translate({x + 20} {y + 20}) scale(.62)"><path d="{d}" fill="none" stroke="{RED}" stroke-width="4" stroke-linejoin="round"/></g>')
+        s.text(x + 98, y + 44, n, 22, INK)
+        s.text(x + 98, y + 68, a, 16, MUTE)
+        s.path(f"M{x + 20} {y + 95.5}H{x + w - 16}", INK, 1, extra='stroke-opacity=".1"')
+        s.text(x + 20, y + 119, b, 16, TEXT)
+    return s
+
+
 def logo():
     """The mark: a V whose two vessels meet and drip. Square, and readable at 20 pixels."""
     n = 512
@@ -288,7 +313,7 @@ def logo():
 
 def main():
     out = {"logo.svg": logo().svg(still=True)}
-    for name, draw in (("banner", banner), ("anatomy", anatomy), ("canvas", canvas), ("vitals", vitals), ("defib", defib)):
+    for name, draw in (("banner", banner), ("anatomy", anatomy), ("canvas", canvas), ("apps", apps), ("vitals", vitals), ("defib", defib)):
         s = draw()
         out[f"{name}.svg"], out[f"still/{name}.svg"] = s.svg(), s.svg(still=True)
     stale = [p for p, text in out.items() if not (OUT / p).exists() or (OUT / p).read_text() != text]

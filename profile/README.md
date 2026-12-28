@@ -5,6 +5,8 @@
 <p align="center">
   <a href="#anatomy"><b>Anatomy</b></a> ·
   <a href="#marrow-the-desktop"><b>Desktop</b></a> ·
+  <a href="#apps"><b>Apps</b></a> ·
+  <a href="#hardware"><b>Hardware</b></a> ·
   <a href="#vital-signs"><b>Vital signs</b></a> ·
   <a href="#defib"><b>Rollback</b></a> ·
   <a href="#where-it-stands"><b>Status</b></a>
@@ -12,33 +14,33 @@
 
 | **Light** | **Quiet** | **Whole** |
 |:--|:--|:--|
-| The compositor holds 50 terminals in 27 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell and toolkit are one tree in one language. |
+| The compositor holds 50 terminals in 27 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell, lock screen, toolkit and apps are written in one language. |
 
 > [!NOTE]
-> visceraOS is pre-alpha. The desktop runs in our tests on virtual screens. There is no image to install yet.
+> visceraOS is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. There is no image to install yet.
 
 ## Anatomy
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of visceraOS as stacked plates: dermis, ichor, bloodwire and gridvein work; clotgate, siphon and linux-overdose are planned; Void Linux is the base" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of visceraOS as stacked plates: dermis, ichor, bloodwire, gridvein and clotgate work; siphon and linux-overdose are planned; Void Linux is the base" width="100%"></picture></p>
 
 | Part | What it does | State |
 |:--|:--|:--|
-| **dermis** | draws our windows: text, colours, icons, input | works |
+| **dermis** | draws our windows: text, colours, icons, input, and a top bar in the colours of each app | works |
 | **ichor** | the shell: bar, dock, launcher, notifications, widgets, settings | works |
 | **bloodwire** | the protocol between shell, compositor and your scripts | works |
-| **gridvein** | the Wayland compositor, on a canvas without edges | works |
-| **clotgate** | the lock screen | planned |
+| **gridvein** | the Wayland compositor, on a canvas without edges, drawn with Vulkan or on the CPU | works |
+| **clotgate** | the lock screen; when it crashes, the screen stays black and locked | works |
 | **siphon** | the system tool: update, repair, roll back | planned |
-| **linux-overdose** | two tuned kernels, one for any x86-64 and one for Zen 4 and 5 | planned |
+| **linux-overdose** | two tuned kernels, one for any x86-64 and one for Zen 4 and 5 | the recipe is written, not built yet |
 | **Void Linux** | glibc, runit and xbps | base |
 
 ## Marrow, the desktop
 
-**Marrow** is gridvein and ichor together, and later clotgate.
+**Marrow** is gridvein, ichor and clotgate together, made for mouse and keyboard.
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/canvas.svg"><img src="assets/canvas.svg" alt="gridvein: windows on a canvas without edges, joined in groups, while the screen moves and zooms over them" width="100%"></picture></p>
 
-- **Your screen is a view.** Pan, zoom and pinch over a plane that never ends, and save places as bookmarks.
+- **Your screen is a view.** Pan and zoom over a plane that never ends, and save places as bookmarks.
 - **Windows that hold together.** They snap into groups that move, resize and maximize as one.
 - **Suspend a window.** Its app ends and its picture stays where it was. A click starts the app again.
 - **Your apps.** Wayland apps run as they are, X11 apps through [xwayland-satellite](https://github.com/Supreeeme/xwayland-satellite).
@@ -50,11 +52,33 @@
 
 <sub>Real screenshots of the Blood desktop on a virtual screen, with sample data.</sub>
 
+## Apps
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/apps.svg"><img src="assets/apps.svg" alt="Six programs: autopsy for files and disks, optics for pictures, scrape for screenshots, films and text, tokenbleed as a meter for coding agents, endlessvein for walls made of characters, suture for web sites" width="100%"></picture></p>
+
+- **autopsy** is the file manager. It measures the whole disk, finds duplicates, opens drives and servers, and lets other programs choose files.
+- **optics** shows, turns and crops pictures, and keeps in memory only what the window shows.
+- **scrape** cuts pictures out of the screen, records it, picks colours, and reads text and QR codes.
+- **tokenbleed** reads the logs of Claude Code and Codex on your machine and says what they cost. It sends nothing.
+- **endlessvein** draws walls of characters that go on for ever. gridvein shows them as tiles for now, not yet moving.
+- **suture** is the toolkit for our web sites: pages written in Blood, built into finished files.
+- **slopai**, small language models that run at home, is planned.
+
+## Hardware
+
+visceraOS is for Void Linux alone, with glibc, runit and native Wayland. It is meant for every x86-64 processor and every graphics card.
+
+| | How it is meant to run | Tried so far |
+|:--|:--|:--|
+| **Processor** | one build for every x86-64, and more for Zen 4 and 5 where they measure faster | the build for every x86-64; gains on Zen are not measured |
+| **Graphics card** | Vulkan 1.3 on AMD, Intel and NVIDIA, with an eye on the RTX 50 series | only a Vulkan driver that runs on the CPU |
+| **No graphics card** | the CPU draws the same picture | yes |
+
 ## Vital signs
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/vitals.svg"><img src="assets/vitals.svg" alt="Memory of the compositor, Rust then Blood: empty 92 and 8 MB, 10 terminals 105 and 14, 25 terminals 117 and 23, 50 terminals 139 and 27. No wakeups at rest." width="100%"></picture></p>
 
-The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. Measured on 28 December 2026.
+The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. The figures of gridvein are from 28 December 2026, before it drew with Vulkan.
 
 ## Defib
 
@@ -66,9 +90,10 @@ This is the plan, not a feature yet. **siphon** takes a btrfs snapshot before ea
 
 | Works today | Next | Later |
 |:--|:--|:--|
-| the canvas, groups, bookmarks, session restore | blur and drawing with the GPU | clotgate, siphon and defib |
+| the canvas, groups, bookmarks, session restore, blur | a run on real computers and graphics cards | siphon and defib |
 | bar, dock, launcher, notifications, tray, widgets, settings | several monitors | the kernels and signed packages |
-| Wi-Fi, Bluetooth, sound and power popups | a run on real computers | an image to install |
+| Wi-Fi, Bluetooth, sound and power popups | sharp drawing on scaled screens | an image to install |
+| lock screen, file manager, picture viewer, screenshots | moving walls on the canvas | slopai |
 
 The repositories will open here as the parts are ready.
 
