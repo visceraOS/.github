@@ -14,7 +14,7 @@
 
 | **Light** | **Quiet** | **Whole** |
 |:--|:--|:--|
-| The compositor holds 50 terminals in 27 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell, lock screen, toolkit and apps are written in one language. |
+| The compositor holds 50 terminals in 30 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell, lock screen, toolkit and apps are written in one language. |
 
 > [!NOTE]
 > visceraOS is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. There is no image to install yet.
@@ -76,9 +76,9 @@ visceraOS is for Void Linux alone, with glibc, runit and native Wayland. It is m
 
 ## Vital signs
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/vitals.svg"><img src="assets/vitals.svg" alt="Memory of the compositor, Rust then Blood: empty 92 and 8 MB, 10 terminals 105 and 14, 25 terminals 117 and 23, 50 terminals 139 and 27. No wakeups at rest." width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/vitals.svg"><img src="assets/vitals.svg" alt="Memory of the compositor, Rust then Blood: empty 114 and 8 MB, 10 terminals 130 and 15, 25 terminals 141 and 23, 50 terminals 155 and 30. No wakeups at rest." width="100%"></picture></p>
 
-The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. The figures of gridvein are from 28 December 2026, before it drew with Vulkan.
+The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. gridvein drew on the CPU for these figures. Measured on 28 December 2026.
 
 ## Defib
 

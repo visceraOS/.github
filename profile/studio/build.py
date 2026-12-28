@@ -205,23 +205,23 @@ def canvas():
 def vitals():
     """From the READMEs of gridvein and ichor, 2026-12-28."""
     h = 486
-    s = panel("vital signs", "Rust, then Blood", "one virtual machine, no GPU", h, "Memory of the compositor with 0, 10, 25 and 50 terminals: 92, 105, 117 and 139 MB in Rust, "
-              "8, 14, 23 and 27 MB in Blood. At rest neither compositor wakes up.", 45)
+    s = panel("vital signs", "Rust, then Blood", "one virtual machine, no GPU", h, "Memory of the compositor with 0, 10, 25 and 50 terminals: 114, 130, 141 and 155 MB in Rust, "
+              "8, 15, 23 and 30 MB in Blood. At rest neither compositor wakes up.", 45)
     s.text(48, 108, "MEMORY OF THE COMPOSITOR", 14, MUTE, "mono", 1.8)
     x0, wide = 206, 420
-    for i, (n, old, new) in enumerate(((0, 92, 8), (10, 105, 14), (25, 117, 23), (50, 139, 27))):
+    for i, (n, old, new) in enumerate(((0, 114, 8), (10, 130, 15), (25, 141, 23), (50, 155, 30))):
         y = 134 + i * 62
         s.text(180, y + 24, f"{n} terminals" if n else "empty", 17, TEXT, anchor="end")
-        s.rect(x0, y, wide * old / 139, 14, COOL, extra='fill-opacity=".38"')
-        s.text(x0 + wide * old / 139 + 10, y + 13, f"{old} MB", 15, MUTE, "mono")
-        s.rect(x0, y + 19, wide * new / 139, 18, RED)
-        s.pulse(f"M{x0} {y + 28}H{x0 + wide * new / 139:.0f}", 3.2, i * .5, 4, "#ffd3da", 12)
-        s.text(x0 + wide * new / 139 + 10, y + 34, f"{new} MB", 18, INK, "mono")
+        s.rect(x0, y, wide * old / 155, 14, COOL, extra='fill-opacity=".38"')
+        s.text(x0 + wide * old / 155 + 10, y + 13, f"{old} MB", 15, MUTE, "mono")
+        s.rect(x0, y + 19, wide * new / 155, 18, RED)
+        s.pulse(f"M{x0} {y + 28}H{x0 + wide * new / 155:.0f}", 3.2, i * .5, 4, "#ffd3da", 12)
+        s.text(x0 + wide * new / 155 + 10, y + 34, f"{new} MB", 18, INK, "mono")
     s.rect(206, 390, 10, 10, COOL, extra='fill-opacity=".5"')
     end = s.text(224, 400, "xcywm, in Rust", 15, MUTE)
     s.rect(end + 24, 390, 10, 10, RED)
     s.text(end + 42, 400, "gridvein, in Blood", 15, TEXT)
-    s.text(48, h - 46, "drawn by the CPU, before gridvein had Vulkan. xcywm's GPU is imitated here: a real computer will narrow the gap", 15, MUTE)
+    s.text(48, h - 46, "gridvein drew on the CPU here, and xcywm's GPU is imitated: a real computer will narrow the gap", 15, MUTE)
     # at rest: a flat line, and that is the good news
     bx, by, bw = 752, 92, 320
     s.defs.append(f'<pattern id="ecg" x="{bx}" y="{by}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="{RED}" stroke-opacity=".11"/></pattern>')
