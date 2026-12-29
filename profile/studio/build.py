@@ -31,8 +31,8 @@ PARTS = (("dermis", "draws our windows", "the skin", "works"),
          ("ichor", "shell: bar, dock, launcher", "the fluid", "works"),
          ("bloodwire", "how the two talk", "the nerves", "works"),
          ("gridvein", "compositor, endless canvas", "the vessels", "works"),
-         ("clotgate", "lock screen", "the clot", "works"),
-         ("siphon", "system tool", "the pump", "planned"),
+         ("clotgate", "lock and login screen", "the clot", "works"),
+         ("siphon", "system tool", "the pump", "works"),
          ("linux-overdose", "two tuned kernels", "the drive", "planned"),
          ("Void Linux", "glibc, runit, xbps", "the bones", "base"))
 TONE = {"works": RED, "planned": AMBER, "base": COOL}
@@ -148,7 +148,7 @@ def anatomy():
     s.path(spine, RED, 1.5, extra='stroke-opacity=".55"')
     s.pulse(spine, 4, 0, 4, "#ffd3da", 6)
     s.pulse(spine, 4, 2, 4, ROSE, 6)
-    s.text(48, h - 46, "works: runs in our tests on virtual screens, not yet on a real computer", 15, MUTE)
+    s.text(48, h - 46, "works: runs in our tests on virtual screens and machines, not yet on a real computer", 15, MUTE)
     return s
 
 
@@ -246,8 +246,8 @@ def vitals():
 
 def defib():
     h = 400
-    s = panel("defib", 5, "planned", h, "The plan for updates that go wrong: siphon takes a snapshot and updates; when two boots fail, defib starts the last good snapshot, and the pulse is back. "
-              "coldpack, a kernel of Void, stays in the boot menu.", 57)
+    s = panel("defib", 5, "tested in a virtual machine", h, "For updates that go wrong: siphon takes a snapshot and updates; when two boots fail, defib starts the last good snapshot, and the pulse is back. "
+              "Planned: coldpack, a kernel of Void, stays in the boot menu.", 57)
     y, sx = 190, 722
     beat = "h16q5 -9 10 0h6l4 7l6 -54l8 70l5 -23h5q6 -12 12 0h16"          # 88 wide
     d = f"M48 {y}{beat}{beat}h10{beat}h84l6 -20l6 32l5 -12h120l6 -14l6 22l5 -8H{sx}"
@@ -263,7 +263,7 @@ def defib():
         s.path(f"M{x} {y + 74}V{y + 86}", c, 2)
         s.text(x, y + 108, a, 18, INK, anchor="middle")
         s.text(x, y + 130, b, 15, {RED: ROSE, COOL: MUTE}.get(c, c), anchor="middle")
-    s.text(48, h - 46, "and if all else fails: coldpack, Void's own kernel, kept on ice in the boot menu", 15, MUTE)
+    s.text(48, h - 46, "planned, if all else fails: coldpack, Void's own kernel, kept on ice in the boot menu", 15, MUTE)
     return s
 
 
@@ -271,7 +271,7 @@ def defib():
 APPS = (("autopsy", "files and disks", "25 graphs of what fills a disk", "M50 12A38 38 0 1 1 12 50H30A20 20 0 1 0 50 30zM42 6A38 38 0 0 0 6 42H24A20 20 0 0 1 42 24z"),
         ("optics", "pictures", "24 megapixels in 14.7 MB", "M6 50Q50 4 94 50Q50 96 6 50zM50 32a18 18 0 1 0 .1 0zM50 44a6 6 0 1 0 .1 0z"),
         ("scrape", "screenshots, films, text", "there 0.11 s after the key", "M10 32V10H32M68 10H90V32M90 68V90H68M32 90H10V68M28 40H72M28 52H60M28 64H68"),
-        ("tokenbleed", "a meter for coding agents", "1.2 GB of logs in 2.6 s", "M28 8H72V46Q72 60 50 62Q28 60 28 46zM28 30H72M50 62V76M50 80q-7 9 0 12q7 -3 0 -12z"),
+        ("tokenbleed", "a meter for coding agents", "1.2 GB of logs in 2.4 s", "M28 8H72V46Q72 60 50 62Q28 60 28 46zM28 30H72M50 62V76M50 80q-7 9 0 12q7 -3 0 -12z"),
         ("endlessvein", "walls made of characters", "13 patterns, 0.9 ms a frame", "M6 30Q20 10 34 30T62 30T94 30M6 52Q20 32 34 52T62 52T94 52M6 74Q20 54 34 74T62 74T94 74"),
         ("suture", "web sites", "a blog in 79 KB, it was 280", "M6 50Q50 14 94 50Q50 86 6 50zM26 28L32 72M42 22L48 78M58 22L64 78M74 28L78 70"))
 

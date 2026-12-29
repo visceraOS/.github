@@ -17,11 +17,11 @@
 | The compositor holds 50 terminals in 30 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell, lock screen, toolkit and apps are written in one language. |
 
 > [!NOTE]
-> visceraOS is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. There is no image to install yet.
+> visceraOS is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. Test images with an installer exist, and have only run in a virtual machine; none is published yet.
 
 ## Anatomy
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of visceraOS as stacked plates: dermis, ichor, bloodwire, gridvein and clotgate work; siphon and linux-overdose are planned; Void Linux is the base" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of visceraOS as stacked plates: dermis, ichor, bloodwire, gridvein, clotgate and siphon work; linux-overdose is planned; Void Linux is the base" width="100%"></picture></p>
 
 | Part | What it does | State |
 |:--|:--|:--|
@@ -29,8 +29,8 @@
 | **ichor** | the shell: bar, dock, launcher, notifications, widgets, settings | works |
 | **bloodwire** | the protocol between shell, compositor and your scripts | works |
 | **gridvein** | the Wayland compositor, on a canvas without edges, drawn with Vulkan or on the CPU | works |
-| **clotgate** | the lock screen; when it crashes, the screen stays black and locked | works |
-| **siphon** | the system tool: update, repair, roll back | planned |
+| **clotgate** | the lock screen, and the login screen; when the lock crashes, the screen stays black and locked | works |
+| **siphon** | the system tool: update, repair, roll back | works |
 | **linux-overdose** | two tuned kernels, one for any x86-64 and one for Zen 4 and 5 | the recipe is written, not built yet |
 | **Void Linux** | glibc, runit and xbps | base |
 
@@ -42,6 +42,7 @@
 
 - **Your screen is a view.** Pan and zoom over a plane that never ends, and save places as bookmarks.
 - **Windows that hold together.** They snap into groups that move, resize and maximize as one.
+- **Tiles when you want them.** A focus strip puts the windows of a monitor into one endless row or column, a group can tile itself, and desk mode snaps windows to the edges. One key ends each, and the canvas is as it was.
 - **Suspend a window.** Its app ends and its picture stays where it was. A click starts the app again.
 - **Your apps.** Wayland apps run as they are, X11 apps through [xwayland-satellite](https://github.com/Supreeeme/xwayland-satellite).
 
@@ -59,8 +60,8 @@
 - **autopsy** is the file manager. It measures the whole disk, finds duplicates, opens drives and servers, and lets other programs choose files.
 - **optics** shows, turns and crops pictures, and keeps in memory only what the window shows.
 - **scrape** cuts pictures out of the screen, records it, picks colours, and reads text and QR codes.
-- **tokenbleed** reads the logs of Claude Code and Codex on your machine and says what they cost. It sends nothing, unless you turn on Limits, which asks Claude or Codex how much of your plan is left.
-- **endlessvein** draws walls of characters that go on for ever. gridvein shows them as tiles for now, not yet moving.
+- **tokenbleed** reads the logs of 49 coding tools, such as Claude Code and Codex, on your machine and says what they cost. It sends nothing, unless you turn on Limits, which asks Claude or Codex how much of your plan is left.
+- **endlessvein** draws walls of characters that go on for ever. gridvein lays them on the canvas, and they move while you see them.
 - **suture** is the toolkit for our web sites: pages written in Blood, built into finished files.
 - **slopai**, small language models that run at home, is planned.
 
@@ -73,6 +74,7 @@ visceraOS is for Void Linux alone, with glibc, runit and native Wayland. It is m
 | **Processor** | one build for every x86-64, and more for Zen 4 and 5 where they measure faster | the build for every x86-64; gains on Zen are not measured |
 | **Graphics card** | Vulkan 1.3 on AMD, Intel and NVIDIA, with an eye on the RTX 50 series | only a Vulkan driver that runs on the CPU |
 | **No graphics card** | the CPU draws the same picture | yes |
+| **Monitors** | several at once, each with its own scale, HDR and a rate that follows the game | several and scaled ones on virtual screens; HDR and variable rates on no real monitor |
 
 ## Vital signs
 
@@ -82,18 +84,20 @@ The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these i
 
 ## Defib
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/defib.svg"><img src="assets/defib.svg" alt="Planned: a snapshot, an update, two failed boots, then defib starts the last good snapshot" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/defib.svg"><img src="assets/defib.svg" alt="A snapshot, an update, two failed boots, then defib starts the last good snapshot" width="100%"></picture></p>
 
-This is the plan, not a feature yet. **siphon** takes a btrfs snapshot before each update. If two boots fail, **defib** starts the last good snapshot by itself. **coldpack**, a kernel of Void's own, waits in the boot menu.
+**siphon** takes a btrfs snapshot before each update. If two boots fail, **defib** starts the last good snapshot by itself. This works on an installed Void in a virtual machine; no real computer has tried it, and the test images come without siphon. **coldpack**, a kernel of Void's own that waits in the boot menu, is planned.
 
 ## Where it stands
 
 | Works today | Next | Later |
 |:--|:--|:--|
-| the canvas, groups, bookmarks, session restore, blur | a run on real computers and graphics cards | siphon and defib |
-| bar, dock, launcher, notifications, tray, widgets, settings | several monitors | the kernels and signed packages |
-| Wi-Fi, Bluetooth, sound and power popups | sharp drawing on scaled screens | an image to install |
-| lock screen, file manager, picture viewer, screenshots | moving walls on the canvas | slopai |
+| the canvas, groups, tiling, bookmarks, session restore, blur | a run on real computers and graphics cards | coldpack |
+| bar, dock, launcher, notifications, tray, widgets, settings, 35 themes | HDR and variable rates on real monitors | signed packages, published |
+| Wi-Fi, Bluetooth, sound and power popups | a first build of the kernels | an image for everybody |
+| lock and login screen, file manager, picture viewer, screenshots | siphon in the image | slopai |
+| several monitors, sharp drawing on scaled screens, moving walls | | |
+| siphon and defib | | |
 
 The repositories will open here as the parts are ready.
 
