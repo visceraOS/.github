@@ -1,13 +1,13 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/banner.svg"><img src="assets/banner.svg" alt="nu11void: written in Blood, Void to the bone. A heart drawn in characters beats beside the name." width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/banner.svg"><img src="assets/banner.svg" alt="nu11void: written in Blood, Void to the core. Beside the name stands the sign, a hood of blood in cells with a lit zero where the face would be." width="100%"></picture></p>
 
 <h3 align="center">A Linux distribution on <a href="https://voidlinux.org">Void</a>, with a desktop written in <a href="https://github.com/anomalyco/blood">Blood</a>.</h3>
 
 <p align="center">
-  <a href="#anatomy"><b>Anatomy</b></a> ·
-  <a href="#nu11-the-desktop"><b>Desktop</b></a> ·
+  <a href="#the-parts"><b>Parts</b></a> ·
+  <a href="#nu11de-the-desktop"><b>Desktop</b></a> ·
   <a href="#apps"><b>Apps</b></a> ·
   <a href="#hardware"><b>Hardware</b></a> ·
-  <a href="#vital-signs"><b>Vital signs</b></a> ·
+  <a href="#measured"><b>Measured</b></a> ·
   <a href="#defib"><b>Rollback</b></a> ·
   <a href="#where-it-stands"><b>Status</b></a>
 </p>
@@ -19,9 +19,9 @@
 > [!NOTE]
 > nu11void is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. Test images with an installer exist, and have only run in a virtual machine; none is published yet.
 
-## Anatomy
+## The parts
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of nu11void as stacked plates: nu11.ux, nu11.sh, nu11.wire, nu11.wm, nu11.gate and nu11.os work; linux-nu11void is planned; Void Linux is the base" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/parts.svg"><img src="assets/parts.svg" alt="The parts of nu11void as stacked plates: nu11.ux, nu11.sh, nu11.wire, nu11.wm, nu11.gate and nu11.os work; linux-nu11void is planned; Void Linux is the base" width="100%"></picture></p>
 
 | Part | What it does | State |
 |:--|:--|:--|
@@ -76,9 +76,9 @@ nu11void is for Void Linux alone, with glibc, runit and native Wayland. It is me
 | **No graphics card** | the CPU draws the same picture | yes |
 | **Monitors** | several at once, each with its own scale, HDR and a rate that follows the game | several and scaled ones on virtual screens; HDR and variable rates on no real monitor |
 
-## Vital signs
+## Measured
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/vitals.svg"><img src="assets/vitals.svg" alt="Memory of the compositor, Rust then Blood: empty 114 and 8 MB, 10 terminals 130 and 15, 25 terminals 141 and 23, 50 terminals 155 and 30. No wakeups at rest." width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/numbers.svg"><img src="assets/numbers.svg" alt="Memory of the compositor, Rust then Blood: empty 114 and 8 MB, 10 terminals 130 and 15, 25 terminals 141 and 23, 50 terminals 155 and 30. No wakeups at rest." width="100%"></picture></p>
 
 The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. nu11.wm drew on the CPU for these figures. Measured on 28 December 2026.
 
