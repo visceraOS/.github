@@ -93,7 +93,7 @@ The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these i
 | Works today | Next | Later |
 |:--|:--|:--|
 | the canvas, groups, tiling, bookmarks, session restore, blur | a run on real computers and graphics cards | coldpack |
-| bar, dock, launcher, notifications, tray, widgets, settings, 35 themes | HDR and variable rates on real monitors | signed packages, published |
+| bar, dock, launcher, notifications, tray, widgets, settings, 36 themes | HDR and variable rates on real monitors | signed packages, published |
 | Wi-Fi, Bluetooth, sound and power popups | a first build of the kernels | an image for everybody |
 | lock and login screen, file manager, picture viewer, screenshots | nu11.os in the image | slopai |
 | several monitors, sharp drawing on scaled screens, moving walls | | |
