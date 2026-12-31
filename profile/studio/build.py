@@ -27,13 +27,13 @@ LETTERS = {
     "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
 }
 # name, what it is, its place in the body, state
-PARTS = (("dermis", "draws our windows", "the skin", "works"),
-         ("ichor", "shell: bar, dock, launcher", "the fluid", "works"),
-         ("bloodwire", "how the two talk", "the nerves", "works"),
-         ("gridvein", "compositor, endless canvas", "the vessels", "works"),
-         ("clotgate", "lock and login screen", "the clot", "works"),
-         ("siphon", "system tool", "the pump", "works"),
-         ("linux-overdose", "two tuned kernels", "the drive", "planned"),
+PARTS = (("nu11.ux", "draws our windows", "the skin", "works"),
+         ("nu11.sh", "shell: bar, dock, launcher", "the fluid", "works"),
+         ("nu11.wire", "how the two talk", "the nerves", "works"),
+         ("nu11.wm", "compositor, endless canvas", "the vessels", "works"),
+         ("nu11.gate", "lock and login screen", "the clot", "works"),
+         ("nu11.os", "system tool", "the pump", "works"),
+         ("linux-nu11void", "two tuned kernels", "the drive", "planned"),
          ("Void Linux", "glibc, runit, xbps", "the bones", "base"))
 TONE = {"works": RED, "planned": AMBER, "base": COOL}
 
@@ -45,7 +45,7 @@ def pixels(word, x0, y0, cell, size):
 
 def banner():
     h = 500
-    s = Sheet(W, h, "visceraOS", "A Linux distribution on Void with a desktop written in Blood. A human heart drawn in characters beats beside the name, which drips.")
+    s = Sheet(W, h, "nu11void", "A Linux distribution on Void with a desktop written in Blood. A human heart drawn in characters beats beside the name, which drips.")
     backdrop(s, 8, ((W + 10, 330, 195, 14, 760), (W + 10, 70, 165, 9, 520), (-10, 380, -10, 9, 600), (470, h + 10, -70, 7, 420)), .85, 10)
     s.defs.append(f'<linearGradient id="fade"><stop stop-color="{BG}" stop-opacity=".92"/><stop offset=".5" stop-color="{BG}" stop-opacity=".62"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
                   f'<radialGradient id="halo"><stop stop-color="#2a0710" stop-opacity=".95"/><stop offset=".6" stop-color="{BG}" stop-opacity=".8"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>')
@@ -56,11 +56,11 @@ def banner():
     s.path(f"M0 1H{W}", RED, 2)
     for i in range(4):
         s.rect(16 + i % 2 * 8, 11 + i // 2 * 8, 6.5, 6.5, RED if i == 0 else MUTE)
-    s.text(46, 23.5, "VISCERAOS", 13, MUTE, "mono", 1.8)
+    s.text(46, 23.5, "NU11VOID", 13, MUTE, "mono", 1.8)
     s.text(W - 20, 23.5, "PRE-ALPHA", 13, ROSE, "mono", 1.8, "end")
     # the name, and what runs out of it
     cell, size, x0, y0 = 13, 11.5, 44, 84
-    name = pixels("viscera", x0, y0, cell, size)
+    name = pixels("nu11void", x0, y0, cell, size)
     s.add(f'<path d="{name}" fill="{RED}" opacity=".35" transform="translate(0 3)"/><path d="{name}" fill="{RED}"/>')
     s.add(f'<path d="{pixels("OS", x0 + 42 * cell, y0, cell, size)}" fill="{INK}"/>')
     foot = y0 + 6 * cell
@@ -83,7 +83,7 @@ def banner():
     s.add('<g class="lub">')
     film(s, heart.frames(cols, rows, 32, cw, ch, cx - cols * cw / 2, 58), 7.2, "f")
     s.add("</g>")
-    facts = (("BASE", "Void: glibc, runit, xbps"), ("DESKTOP", "Marrow"), ("CANVAS", "windows without edges"), ("LANGUAGE", "Blood"))
+    facts = (("BASE", "Void: glibc, runit, xbps"), ("DESKTOP", "nu11.de"), ("CANVAS", "windows without edges"), ("LANGUAGE", "Blood"))
     gap, m = 12, 24
     w = (W - 2 * m - 3 * gap) / 4
     for i, (k, v) in enumerate(facts):
@@ -100,21 +100,21 @@ def banner():
 def organ(name, c):
     """What is drawn on a plate, on a square of 200."""
     line = f'fill="none" stroke="{c}" stroke-width="3"'
-    if name == "dermis":
+    if name == "nu11.ux":
         return f'<path {line} d="M30 34H112V104H30zM30 52H112M128 70H172V160H128zM128 86H172M46 122H110V166H46z"/><path fill="{c}" fill-opacity=".45" d="M42 64H86V72H42zM42 80H100V88H42z"/>'
-    if name == "ichor":
+    if name == "nu11.sh":
         return (f'<path {line} d="M20 22H180V42H20zM60 156H140V178H60z"/><path fill="{c}" d="M27 28h8v8h-8zM84 28h32v8H84zM164 28h8v8h-8zM68 162h10v10H68zM86 162h10v10H86zM104 162h10v10h-10zM122 162h10v10h-10z"/>'
                 f'<path {line} stroke-opacity=".5" d="M132 56H180V104H132zM20 56H84V92H20z"/>')
-    if name == "bloodwire":
+    if name == "nu11.wire":
         return f'<path {line} d="M14 100H60L70 74L86 140L104 52L118 116L126 100H186"/><path fill="{c}" d="M6 92h16v16H6zM178 92h16v16h-16z"/>'
-    if name == "gridvein":
+    if name == "nu11.wm":
         dots = "".join(f"M{x} {y}h4v4h-4z" for x in range(18, 190, 26) for y in range(18, 190, 26))
         return f'<path fill="{c}" fill-opacity=".6" d="{dots}"/><path fill="{PANEL}" stroke="{c}" stroke-width="3" d="M32 40H92V84H32zM92 40H140V84H92zM112 116H176V166H112z"/><path {line} d="M62 84C62 130 90 140 112 140"/>'
-    if name == "clotgate":
+    if name == "nu11.gate":
         return f'<path {line} d="M64 92H136V152H64zM78 92V70A22 22 0 0 1 122 70V92"/><path fill="{c}" d="M94 112h12v20H94z"/>'
-    if name == "siphon":
+    if name == "nu11.os":
         return f'<path {line} d="M52 160V74A24 24 0 0 1 100 74V126A24 24 0 0 0 148 126V44M132 62L148 42L164 62"/>'
-    if name == "linux-overdose":
+    if name == "linux-nu11void":
         pins = "".join(f"M{p} 30V54M{p} 146V170M30 {p}H54M146 {p}H170" for p in (72, 100, 128))
         return f'<path {line} d="M54 54H146V146H54z{pins}"/><path fill="{c}" fill-opacity=".5" d="M80 80h40v40H80z"/>'
     return f'<circle cx="100" cy="100" r="62" {line} stroke-dasharray="290 100"/><circle cx="100" cy="100" r="34" {line}/>'
@@ -123,7 +123,7 @@ def organ(name, c):
 def anatomy():
     gap = 76
     h = 206 + gap * len(PARTS)
-    s = panel("anatomy", len(PARTS), "opened up, top to bottom", h, "The parts of visceraOS from the skin to the bones: "
+    s = panel("anatomy", len(PARTS), "opened up, top to bottom", h, "The parts of nu11void from the skin to the bones: "
               + "; ".join(f"{n}, {what}, {st}" for n, what, _, st in PARTS) + ".", 21)
     cx, k = 330, .74
     s.css.append("@keyframes hover{50%{transform:translateY(-5px)}}.plate{animation:hover 6s ease-in-out infinite}")
@@ -154,7 +154,7 @@ def anatomy():
 
 def canvas():
     h = 500
-    s = panel("gridvein", "canvas", "your screen is a view", h, "Windows lie on a canvas without edges, joined in groups where they snap together. A frame, the screen, moves and zooms over it.", 33)
+    s = panel("nu11.wm", "canvas", "your screen is a view", h, "Windows lie on a canvas without edges, joined in groups where they snap together. A frame, the screen, moves and zooms over it.", 33)
     x, y, w, ph = 40, 84, W - 80, h - 124
     s.defs.append(f'<clipPath id="in"><rect x="{x}" y="{y}" width="{w}" height="{ph}"/></clipPath>'
                   f'<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M12 12h2v2h-2z" fill="{INK}" fill-opacity=".28"/></pattern>')
@@ -203,7 +203,7 @@ def canvas():
 
 
 def vitals():
-    """From the READMEs of gridvein and ichor, 2026-12-28."""
+    """From the READMEs of nu11.wm and nu11.sh, 2026-12-28."""
     h = 486
     s = panel("vital signs", "Rust, then Blood", "one virtual machine, no GPU", h, "Memory of the compositor with 0, 10, 25 and 50 terminals: 114, 130, 141 and 155 MB in Rust, "
               "8, 15, 23 and 30 MB in Blood. At rest neither compositor wakes up.", 45)
@@ -220,8 +220,8 @@ def vitals():
     s.rect(206, 390, 10, 10, COOL, extra='fill-opacity=".5"')
     end = s.text(224, 400, "xcywm, in Rust", 15, MUTE)
     s.rect(end + 24, 390, 10, 10, RED)
-    s.text(end + 42, 400, "gridvein, in Blood", 15, TEXT)
-    s.text(48, h - 46, "gridvein drew on the CPU here, and xcywm's GPU is imitated: a real computer will narrow the gap", 15, MUTE)
+    s.text(end + 42, 400, "nu11.wm, in Blood", 15, TEXT)
+    s.text(48, h - 46, "nu11.wm drew on the CPU here, and xcywm's GPU is imitated: a real computer will narrow the gap", 15, MUTE)
     # at rest: a flat line, and that is the good news
     bx, by, bw = 752, 92, 320
     s.defs.append(f'<pattern id="ecg" x="{bx}" y="{by}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="{RED}" stroke-opacity=".11"/></pattern>')
@@ -246,7 +246,7 @@ def vitals():
 
 def defib():
     h = 400
-    s = panel("defib", 5, "tested in a virtual machine", h, "For updates that go wrong: siphon takes a snapshot and updates; when two boots fail, defib starts the last good snapshot, and the pulse is back. "
+    s = panel("defib", 5, "tested in a virtual machine", h, "For updates that go wrong: nu11.os takes a snapshot and updates; when two boots fail, defib starts the last good snapshot, and the pulse is back. "
               "Planned: coldpack, a kernel of Void, stays in the boot menu.", 57)
     y, sx = 190, 722
     beat = "h16q5 -9 10 0h6l4 7l6 -54l8 70l5 -23h5q6 -12 12 0h16"          # 88 wide
@@ -258,7 +258,7 @@ def defib():
     s.path(after, RED, 2.4, extra='stroke-linejoin="round"')
     s.pulse(d + shock[len(f"M{sx} {y}"):] + after[len(f"M{sx + 68} {y}"):], 7, 0, 3.2, "#ffd3da", 7)
     s.add(f'<ellipse class="beat" cx="{sx + 24}" cy="{y}" rx="62" ry="80" fill="{AMBER}" fill-opacity=".09"/>')
-    for x, a, b, c in ((106, "snapshot", "the good state", COOL), (276, "update", "siphon update", COOL), (412, "boot 1", "fails", AMBER), (549, "boot 2", "fails", AMBER),
+    for x, a, b, c in ((106, "snapshot", "the good state", COOL), (276, "update", "nu11.os update", COOL), (412, "boot 1", "fails", AMBER), (549, "boot 2", "fails", AMBER),
                        (sx + 24, "defib", "shocks it back", AMBER), (940, "pulse", "last good snapshot", RED)):
         s.path(f"M{x} {y + 74}V{y + 86}", c, 2)
         s.text(x, y + 108, a, 18, INK, anchor="middle")
@@ -295,7 +295,7 @@ def apps():
 def logo():
     """The mark: a V whose two vessels meet and drip. Square, and readable at 20 pixels."""
     n = 512
-    s = Sheet(n, n, "visceraOS", "A V made of red pixels, dripping.")
+    s = Sheet(n, n, "nu11void", "A V made of red pixels, dripping.")
     s.defs.append(f'<radialGradient id="g" cx=".5" cy="1.05" r=".95"><stop stop-color="{RED}" stop-opacity=".5"/><stop offset=".55" stop-color="{RED}" stop-opacity=".14"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>')
     s.rect(0, 0, n, n, BG)
     s.rect(0, 0, n, n, "url(#g)")

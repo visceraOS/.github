@@ -1,10 +1,10 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/banner.svg"><img src="assets/banner.svg" alt="visceraOS: written in Blood, Void to the bone. A heart drawn in characters beats beside the name." width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/banner.svg"><img src="assets/banner.svg" alt="nu11void: written in Blood, Void to the bone. A heart drawn in characters beats beside the name." width="100%"></picture></p>
 
 <h3 align="center">A Linux distribution on <a href="https://voidlinux.org">Void</a>, with a desktop written in <a href="https://github.com/anomalyco/blood">Blood</a>.</h3>
 
 <p align="center">
   <a href="#anatomy"><b>Anatomy</b></a> ·
-  <a href="#marrow-the-desktop"><b>Desktop</b></a> ·
+  <a href="#nu11-the-desktop"><b>Desktop</b></a> ·
   <a href="#apps"><b>Apps</b></a> ·
   <a href="#hardware"><b>Hardware</b></a> ·
   <a href="#vital-signs"><b>Vital signs</b></a> ·
@@ -17,28 +17,28 @@
 | The compositor holds 50 terminals in 30 MB, and the bar runs on one thread. | A desktop at rest sleeps until something happens. | Compositor, shell, lock screen, toolkit and apps are written in one language. |
 
 > [!NOTE]
-> visceraOS is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. Test images with an installer exist, and have only run in a virtual machine; none is published yet.
+> nu11void is pre-alpha. The desktop and its apps run in our tests on virtual screens, many of them on Void with its own packages, but not yet on a real computer. Test images with an installer exist, and have only run in a virtual machine; none is published yet.
 
 ## Anatomy
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of visceraOS as stacked plates: dermis, ichor, bloodwire, gridvein, clotgate and siphon work; linux-overdose is planned; Void Linux is the base" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/anatomy.svg"><img src="assets/anatomy.svg" alt="The parts of nu11void as stacked plates: nu11.ux, nu11.sh, nu11.wire, nu11.wm, nu11.gate and nu11.os work; linux-nu11void is planned; Void Linux is the base" width="100%"></picture></p>
 
 | Part | What it does | State |
 |:--|:--|:--|
-| **dermis** | draws our windows: text, colours, icons, input, and a top bar in the colours of each app | works |
-| **ichor** | the shell: bar, dock, launcher, notifications, widgets, settings | works |
-| **bloodwire** | the protocol between shell, compositor and your scripts | works |
-| **gridvein** | the Wayland compositor, on a canvas without edges, drawn with Vulkan or on the CPU | works |
-| **clotgate** | the lock screen, and the login screen; when the lock crashes, the screen stays black and locked | works |
-| **siphon** | the system tool: update, repair, roll back | works |
-| **linux-overdose** | two tuned kernels, one for any x86-64 and one for Zen 4 and 5 | the recipe is written, not built yet |
+| **nu11.ux** | draws our windows: text, colours, icons, input, and a top bar in the colours of each app | works |
+| **nu11.sh** | the shell: bar, dock, launcher, notifications, widgets, settings | works |
+| **nu11.wire** | the protocol between shell, compositor and your scripts | works |
+| **nu11.wm** | the Wayland compositor, on a canvas without edges, drawn with Vulkan or on the CPU | works |
+| **nu11.gate** | the lock screen, and the login screen; when the lock crashes, the screen stays black and locked | works |
+| **nu11.os** | the system tool: update, repair, roll back | works |
+| **linux-nu11void** | two tuned kernels, one for any x86-64 and one for Zen 4 and 5 | the recipe is written, not built yet |
 | **Void Linux** | glibc, runit and xbps | base |
 
-## Marrow, the desktop
+## nu11.de, the desktop
 
-**Marrow** is gridvein, ichor and clotgate together, made for mouse and keyboard.
+**nu11.de** is nu11.wm, nu11.sh and nu11.gate together, made for mouse and keyboard.
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/canvas.svg"><img src="assets/canvas.svg" alt="gridvein: windows on a canvas without edges, joined in groups, while the screen moves and zooms over them" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/canvas.svg"><img src="assets/canvas.svg" alt="nu11.wm: windows on a canvas without edges, joined in groups, while the screen moves and zooms over them" width="100%"></picture></p>
 
 - **Your screen is a view.** Pan and zoom over a plane that never ends, and save places as bookmarks.
 - **Windows that hold together.** They snap into groups that move, resize and maximize as one.
@@ -48,7 +48,7 @@
 
 | | |
 |:--|:--|
-| <img src="assets/widgets.png" width="480" alt="ichor: the bar and desktop widgets with calendars, a clock, a note and graphs"> | <img src="assets/settings.png" width="480" alt="ichor: the settings window on the page for the dock, in a blue theme"> |
+| <img src="assets/widgets.png" width="480" alt="nu11.sh: the bar and desktop widgets with calendars, a clock, a note and graphs"> | <img src="assets/settings.png" width="480" alt="nu11.sh: the settings window on the page for the dock, in a blue theme"> |
 | **Widgets** that live on the desktop | **Settings** that apply while you drag |
 
 <sub>Real screenshots of the Blood desktop on a virtual screen, with sample data.</sub>
@@ -61,13 +61,13 @@
 - **optics** shows, turns and crops pictures, and keeps in memory only what the window shows.
 - **scrape** cuts pictures out of the screen, records it, picks colours, and reads text and QR codes.
 - **tokenbleed** reads the logs of 49 coding tools, such as Claude Code and Codex, on your machine and says what they cost. It sends nothing, unless you turn on Limits, which asks Claude or Codex how much of your plan is left.
-- **endlessvein** draws walls of characters that go on for ever. gridvein lays them on the canvas, and they move while you see them.
+- **endlessvein** draws walls of characters that go on for ever. nu11.wm lays them on the canvas, and they move while you see them.
 - **suture** is the toolkit for our web sites: pages written in Blood, built into finished files.
 - **slopai**, small language models that run at home, is planned.
 
 ## Hardware
 
-visceraOS is for Void Linux alone, with glibc, runit and native Wayland. It is meant for every x86-64 processor and every graphics card.
+nu11void is for Void Linux alone, with glibc, runit and native Wayland. It is meant for every x86-64 processor and every graphics card.
 
 | | How it is meant to run | Tried so far |
 |:--|:--|:--|
@@ -80,13 +80,13 @@ visceraOS is for Void Linux alone, with glibc, runit and native Wayland. It is m
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/vitals.svg"><img src="assets/vitals.svg" alt="Memory of the compositor, Rust then Blood: empty 114 and 8 MB, 10 terminals 130 and 15, 25 terminals 141 and 23, 50 terminals 155 and 30. No wakeups at rest." width="100%"></picture></p>
 
-The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. gridvein drew on the CPU for these figures. Measured on 28 December 2026.
+The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these ideas come from. It is more complete, and it draws with a GPU that the test machine only imitates, so read this as a first sign and not as a verdict. nu11.wm drew on the CPU for these figures. Measured on 28 December 2026.
 
 ## Defib
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/defib.svg"><img src="assets/defib.svg" alt="A snapshot, an update, two failed boots, then defib starts the last good snapshot" width="100%"></picture></p>
 
-**siphon** takes a btrfs snapshot before each update. If two boots fail, **defib** starts the last good snapshot by itself. This works on an installed Void in a virtual machine; no real computer has tried it, and the test images come without siphon. **coldpack**, a kernel of Void's own that waits in the boot menu, is planned.
+**nu11.os** takes a btrfs snapshot before each update. If two boots fail, **defib** starts the last good snapshot by itself. This works on an installed Void in a virtual machine; no real computer has tried it, and the test images come without nu11.os. **coldpack**, a kernel of Void's own that waits in the boot menu, is planned.
 
 ## Where it stands
 
@@ -95,9 +95,9 @@ The Rust side is the desktop of [xcyOS](https://github.com/xcyOS), where these i
 | the canvas, groups, tiling, bookmarks, session restore, blur | a run on real computers and graphics cards | coldpack |
 | bar, dock, launcher, notifications, tray, widgets, settings, 35 themes | HDR and variable rates on real monitors | signed packages, published |
 | Wi-Fi, Bluetooth, sound and power popups | a first build of the kernels | an image for everybody |
-| lock and login screen, file manager, picture viewer, screenshots | siphon in the image | slopai |
+| lock and login screen, file manager, picture viewer, screenshots | nu11.os in the image | slopai |
 | several monitors, sharp drawing on scaled screens, moving walls | | |
-| siphon and defib | | |
+| nu11.os and defib | | |
 
 The repositories will open here as the parts are ready.
 
@@ -108,4 +108,4 @@ The repositories will open here as the parts are ready.
 [artery](https://github.com/codebam/artery) ·
 [driftwm](https://github.com/malbiruk/driftwm)
 
-<sub>visceraOS is an independent Linux® distribution based on Void Linux. It is not affiliated with, sponsored by or endorsed by the Void Linux project. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</sub>
+<sub>nu11void is an independent Linux® distribution based on Void Linux. It is not affiliated with, sponsored by or endorsed by the Void Linux project. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</sub>
